@@ -72,7 +72,7 @@
 
 - `Historias de Usuario`: Completar antes de la planificación y descomposición en tareas. Cada HU debe tener criterios de aceptación claros y prioridad. No dejar marcadores cuando se ejecuten `/speckit.tasks` o `/speckit.implement`.
 - `Flujos principales`: Definir durante el diseño; orientan contratos de integración y APIs. Actualizar flujos solo cuando se añade una nueva jornada de usuario (tratar como nueva versión si es un cambio grande).
-- `Reglas de negocio específicas de versión`: Usar para reglas que aplican únicamente a esta versión. Las reglas globales pertenecen a `specs/core/business_rules.md`.
+- `Reglas de negocio específicas de versión`: Usar para reglas que aplican únicamente a esta versión. Las reglas globales pertenecen a `docs/core/business_rules.md`.
 - `Casos especiales`: Documentar durante refinamiento; los casos críticos deben existir antes de implementar la HU correspondiente.
 
 **Límite:** Este archivo debe contener el alcance exclusivo de v1. Nuevas funcionalidades o cambios que amplíen significativamente el alcance deben planearse en v2 o posteriores.

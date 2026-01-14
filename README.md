@@ -27,11 +27,11 @@ This repository provides a template for organizing software specifications, arch
 
 ## Structure Overview
 
-- `specs/`: Contains all specification documents (core, features, architecture)
-   - `specs/architecture/applications/example_app/`: Only example folder. Each real project must create its own folder here based on this template.
-- `specs/templates/`: Code patterns and reusable templates
+- `docs/`: Contains all specification documents (core, features, architecture)
+   - `docs/architecture/applications/example_app/`: Only example folder. Each real project must create its own folder here based on this template.
+- `docs/templates/`: Code patterns and reusable templates
 - `README.md`: Project overview and usage instructions
-+- Every new project generated must include a `.github` folder at its root, containing all files needed for Copilot/AI agents to understand the requirements and rules of the application, including a reference to the main specs repository.
++- Every new project generated must include a `.github` folder at its root, containing all files needed for Copilot/AI agents to understand the requirements and rules of the application, including a reference to the main docs repository.
 
 Refer to the `prompt.md` file for detailed instructions and examples for each document.
 
@@ -39,34 +39,34 @@ Refer to the `prompt.md` file for detailed instructions and examples for each do
 
 Follow this order when completing the specification files so the Speckit prompts work correctly:
 
-1. `specs/core/project_context.md` — Fill `Name`, `Description`, `Main users`, `Stakeholders`, `Business objectives`, and `Scope`. (Required before `/speckit.specify`.)
-2. `specs/core/business_rules.md` — Define global business rules (RN-xxx). Do not add version-specific rules here.
-3. `specs/architecture/*` — Complete `patterns.md` and `tech_stack.md` with concrete values (naming, structure, patterns, technology versions). The files `technical.md`, `folder_structure.md` and `conventions.md` should be defined per application/project in `specs/architecture/applications/<app>/` if needed, not as global conventions.
-5. `specs/features/v1/quality.md` — Define measurable quality targets (performance, security, test coverage) before implementation.
-6. `specs/features/v1/functional.md` — Add all v1 user stories (HUs) with acceptance criteria, priority, dependencies, flows, and edge cases.
-7. `specs/templates/<technology>/code_patterns.md` — Add reusable code patterns (models, services, components, etc.) that the generator will use as reference. **Each `code_patterns.md` file must be inside a folder named exactly after the technology it describes (e.g., `specs/templates/nodejs/`, `specs/templates/ios/`). Only one technology per file is allowed. Do not mix patterns from different technologies in the same file.** Focus on code structure, not configuration files. Copy this file to create templates for specific technologies.
+1. `docs/core/project_context.md` — Fill `Name`, `Description`, `Main users`, `Stakeholders`, `Business objectives`, and `Scope`. (Required before `/speckit.specify`.)
+2. `docs/core/business_rules.md` — Define global business rules (RN-xxx). Do not add version-specific rules here.
+3. `docs/architecture/*` — Complete `patterns.md` and `tech_stack.md` with concrete values (naming, structure, patterns, technology versions). The files `technical.md`, `folder_structure.md` and `conventions.md` should be defined per application/project in `docs/architecture/applications/<app>/` if needed, not as global conventions.
+5. `docs/features/v1/quality.md` — Define measurable quality targets (performance, security, test coverage) before implementation.
+6. `docs/features/v1/functional.md` — Add all v1 user stories (HUs) with acceptance criteria, priority, dependencies, flows, and edge cases.
+7. `docs/templates/<technology>/code_patterns.md` — Add reusable code patterns (models, services, components, etc.) that the generator will use as reference. **Each `code_patterns.md` file must be inside a folder named exactly after the technology it describes (e.g., `docs/templates/nodejs/`, `docs/templates/ios/`). Only one technology per file is allowed. Do not mix patterns from different technologies in the same file.** Focus on code structure, not configuration files. Copy this file to create templates for specific technologies.
 
 ### Steps for Next Iterations (v2, v3, ...)
 
 When planning a new version (iteration), follow these steps:
 
 1. **Update or extend core context and business rules if needed:**
-   - You may update `specs/core/project_context.md` and `specs/core/business_rules.md` if the overall project context or global rules change. If not, leave them as is.
+   - You may update `docs/core/project_context.md` and `docs/core/business_rules.md` if the overall project context or global rules change. If not, leave them as is.
 2. **Create new feature files for the new version:**
-   - Create a new folder: `specs/features/v2/` (or `v3/`, etc.).
+   - Create a new folder: `docs/features/v2/` (or `v3/`, etc.).
    - Add `quality.md` and `functional.md` for the new version. Do not overwrite the previous version's files; each version must have its own folder and files.
 3. **Update or extend architecture as needed:**
-   - If the architecture patterns or tech stack change for the new version, update `specs/architecture/patterns.md` and/or `tech_stack.md`.
-   - If conventions, folder structure, or technical details change for a specific application, add or update the relevant files in `specs/architecture/applications/<app>/` (e.g., `conventions.md`, `folder_structure.md`, `technical.md`).
+   - If the architecture patterns or tech stack change for the new version, update `docs/architecture/patterns.md` and/or `tech_stack.md`.
+   - If conventions, folder structure, or technical details change for a specific application, add or update the relevant files in `docs/architecture/applications/<app>/` (e.g., `conventions.md`, `folder_structure.md`, `technical.md`).
    - Only add new files for new applications or new architectural needs; otherwise, update the existing ones.
 4. **Add or update code patterns as needed:**
-   - If new technologies are introduced, create a new folder under `specs/templates/` (e.g., `specs/templates/flutter/`).
+   - If new technologies are introduced, create a new folder under `docs/templates/` (e.g., `docs/templates/flutter/`).
    - For existing technologies, update the corresponding `code_patterns.md` file if new reusable patterns are needed for the new version.
 
 **Summary:**
-- Existing files in `specs/core/` and `specs/architecture/` can be updated if the project context, business rules, or architecture change for the new version.
-- Each new version must have its own folder under `specs/features/` (e.g., `v2/`, `v3/`) with new `quality.md` and `functional.md` files.
-- Add new files in `specs/architecture/applications/<app>/` or `specs/templates/<technology>/` only if new applications or technologies are introduced; otherwise, update the existing ones as needed.
+- Existing files in `docs/core/` and `docs/architecture/` can be updated if the project context, business rules, or architecture change for the new version.
+- Each new version must have its own folder under `docs/features/` (e.g., `v2/`, `v3/`) with new `quality.md` and `functional.md` files.
+- Add new files in `docs/architecture/applications/<app>/` or `docs/templates/<technology>/` only if new applications or technologies are introduced; otherwise, update the existing ones as needed.
 
 Recommended prompt sequence (short): see the Prompts section above for exact commands.
 
@@ -105,7 +105,7 @@ specify init .
 This command performs the following actions:
 
 - Creates a `.speckit/` directory to store Spec-kit configuration and generated artifacts
-- Scans your project for specification files (specs/, architecture/, templates/)
+- Scans your project for specification files (docs/, architecture/, templates/)
 - Validates the structure and identifies any missing or incomplete files
 - Registers the project with Spec-kit for use with AI agents
 
@@ -152,8 +152,8 @@ For more details and advanced usage, see the [official documentation](https://gi
 
 ```text
 /speckit.constitution
-Read the files in specs/core/ and specs/features/v1/quality.md to generate the project constitution.
-Also include the architecture standards from specs/architecture/patterns.md. (If conventions are needed, use the file in specs/architecture/applications/<app>/conventions.md)
+Read the files in docs/core/ and docs/features/v1/quality.md to generate the project constitution.
+Also include the architecture standards from docs/architecture/patterns.md. (If conventions are needed, use the file in docs/architecture/applications/<app>/conventions.md)
 ```
 
 ##### Project Specification Prompt
@@ -169,8 +169,8 @@ Also include the architecture standards from specs/architecture/patterns.md. (If
 
 ```text
 /speckit.specify
-Consolidate the files in specs/core/ and specs/features/v1/ to generate the project specification.
-Incorporate the patterns from specs/architecture/patterns.md. (If conventions are needed, use the file in specs/architecture/applications/<app>/conventions.md)
+Consolidate the files in docs/core/ and docs/features/v1/ to generate the project specification.
+Incorporate the patterns from docs/architecture/patterns.md. (If conventions are needed, use the file in docs/architecture/applications/<app>/conventions.md)
 ```
 
 ##### Implementation Planning Prompt
@@ -187,7 +187,7 @@ Incorporate the patterns from specs/architecture/patterns.md. (If conventions ar
 
 ```text
 /speckit.plan
-Use the specification, technical description, and architecture files (specs/architecture/folder-structure.md, patterns.md, tech-stack.md) to generate the implementation plan. (If conventions are needed, use the file in specs/architecture/applications/<app>/conventions.md)
+Use the specification, technical description, and architecture files (docs/architecture/folder-structure.md, patterns.md, tech-stack.md) to generate the implementation plan. (If conventions are needed, use the file in docs/architecture/applications/<app>/conventions.md)
 ```
 
 ##### Implementation Tasks Prompt
@@ -231,17 +231,17 @@ For each project identified in the plan with a different technology, you must:
 
 2. Initialize locally: ./scripts/create_repository.sh [project-name] [remote-url]
 3. Add as submodule: ./scripts/add_submodule.sh [remote-url] [project-name]
-4. Generate structure according to specs/architecture/
-5. Implement features from specs/features/v1/
+4. Generate structure according to docs/architecture/
+5. Implement features from docs/features/v1/
 6. Push code using mcp_github_push_files
 
 7. Generate a `.github` folder at the root of the project, containing:
-   - `copilot_instructions.md` with the main rules, conventions, a summary or reference to the business rules the application must comply with, and a reference (link or relative path) to the main specs repository.
+   - `copilot_instructions.md` with the main rules, conventions, a summary or reference to the business rules the application must comply with, and a reference (link or relative path) to the main docs repository.
    - Any other files needed for Copilot/AI agents to provide context-aware suggestions.
 
 8. Generate all configuration files required for the IDE(s) specified in the technical specification of the application (e.g., `.vscode/`, `.idea/`, `xcworkspace`, etc.), so the project can be opened and worked on immediately in the intended environment.
 
-Apply patterns from `specs/templates/<technology>/code_patterns.md` (choose the folder matching the project's technology; only one technology per file is allowed) and `specs/architecture/patterns.md`.
+Apply patterns from `docs/templates/<technology>/code_patterns.md` (choose the folder matching the project's technology; only one technology per file is allowed) and `docs/architecture/patterns.md`.
 ```
 
 #### Optional prompts
@@ -277,7 +277,7 @@ This prompt should work for any technology project, regardless of stack or archi
 
 ```text
 /speckit.clarify
-Analyze the current specification in specs/features/v1/ and identify areas that require greater clarity or detail.
+Analyze the current specification in docs/features/v1/ and identify areas that require greater clarity or detail.
 Suggest specific questions to resolve ambiguities in user stories, acceptance criteria, or technical requirements.
 Validate that business rules are well-defined and consistent.
 ```
@@ -309,23 +309,23 @@ Generate a report with improvement recommendations.
 
 ```text
 /speckit.specify
-Update the specification by consolidating the files in specs/core/, specs/features/v1/, and specs/features/v2/.
-Incorporate the patterns from specs/architecture/patterns.md. If conventions are needed, use the file in specs/architecture/applications/<app>/conventions.md for each relevant application.
+Update the specification by consolidating the files in docs/core/, docs/features/v1/, and docs/features/v2/.
+Incorporate the patterns from docs/architecture/patterns.md. If conventions are needed, use the file in docs/architecture/applications/<app>/conventions.md for each relevant application.
 ```
 
 ```text
 /speckit.plan
-Update the plan using the updated specification and architecture files (specs/architecture/patterns.md, tech_stack.md, and, if needed, specs/architecture/applications/<app>/conventions.md for each app).
+Update the plan using the updated specification and architecture files (docs/architecture/patterns.md, tech_stack.md, and, if needed, docs/architecture/applications/<app>/conventions.md for each app).
 ```
 
 ```text
 /speckit.tasks
-Generate tasks only for the new user stories of v2. Use the code patterns from specs/templates/<technology>/code_patterns.md as reference (choose the folder matching the project's technology; only one technology per file is allowed).
+Generate tasks only for the new user stories of v2. Use the code patterns from docs/templates/<technology>/code_patterns.md as reference (choose the folder matching the project's technology; only one technology per file is allowed).
 ```
 
 ```text
 /speckit.implement
-Implement only the new tasks of v2, following the updated specification and using the patterns from specs/templates/<technology>/code_patterns.md and specs/architecture/patterns.md. For each app, apply conventions from specs/architecture/applications/<app>/conventions.md if present.
+Implement only the new tasks of v2, following the updated specification and using the patterns from docs/templates/<technology>/code_patterns.md and docs/architecture/patterns.md. For each app, apply conventions from docs/architecture/applications/<app>/conventions.md if present.
 ```
 
 ---
@@ -347,8 +347,8 @@ Implement only the new tasks of v2, following the updated specification and usin
 
 ```text
 /speckit.constitution
-Lee los archivos de specs/core/ y specs/features/v1/quality.md para generar la constitución del proyecto.
-Incluye también los estándares de arquitectura de specs/architecture/patterns.md. (Si se requieren convenciones, usa el archivo en specs/architecture/applications/<app>/conventions.md)
+Lee los archivos de docs/core/ y docs/features/v1/quality.md para generar la constitución del proyecto.
+Incluye también los estándares de arquitectura de docs/architecture/patterns.md. (Si se requieren convenciones, usa el archivo en docs/architecture/applications/<app>/conventions.md)
 ```
 
 ##### Prompt de Especificación del proyecto
@@ -364,8 +364,8 @@ Incluye también los estándares de arquitectura de specs/architecture/patterns.
 
 ```text
 /speckit.specify
-Consolida los archivos de specs/core/ y specs/features/v1/ para generar la especificación del proyecto.
-Incorpora los patrones de specs/architecture/patterns.md. (Si se requieren convenciones, usa el archivo en specs/architecture/applications/<app>/conventions.md)
+Consolida los archivos de docs/core/ y docs/features/v1/ para generar la especificación del proyecto.
+Incorpora los patrones de docs/architecture/patterns.md. (Si se requieren convenciones, usa el archivo en docs/architecture/applications/<app>/conventions.md)
 ```
 
 ##### Prompt de Planificación de la implementación
@@ -382,7 +382,7 @@ Incorpora los patrones de specs/architecture/patterns.md. (Si se requieren conve
 
 ```text
 /speckit.plan
-Usa la especificación, la descripción técnica y los archivos de arquitectura (specs/architecture/folder-structure.md, patterns.md, tech-stack.md) para generar el plan de implementación. (Si se requieren convenciones, usa el archivo en specs/architecture/applications/<app>/conventions.md)
+Usa la especificación, la descripción técnica y los archivos de arquitectura (docs/architecture/folder-structure.md, patterns.md, tech-stack.md) para generar el plan de implementación. (Si se requieren convenciones, usa el archivo en docs/architecture/applications/<app>/conventions.md)
 ```
 
 ##### Prompt de Tareas de implementación
@@ -400,7 +400,7 @@ Usa la especificación, la descripción técnica y los archivos de arquitectura 
 ```text
 /speckit.tasks
 Descompón el plan en tareas implementables por etapa.
-Usa las plantillas de código de `specs/templates/<technology>/code_patterns.md` como referencia para la implementación (elige la carpeta que coincida con la tecnología del proyecto).
+Usa las plantillas de código de `docs/templates/<technology>/code_patterns.md` como referencia para la implementación (elige la carpeta que coincida con la tecnología del proyecto).
 ```
 
 ##### Prompt de Implementación
@@ -429,11 +429,11 @@ Para cada proyecto identificado en el plan con distinta tecnología:
 
 2. Inicializar localmente: ./scripts/create_repository.sh [nombre-proyecto] [url-remota]
 3. Agregar como submódulo: ./scripts/add_submodule.sh [url-remota] [nombre-proyecto]
-4. Generar estructura según specs/architecture/
-5. Implementar funcionalidades de specs/features/v1/
+4. Generar estructura según docs/architecture/
+5. Implementar funcionalidades de docs/features/v1/
 6. Subir código usando mcp_github_push_files
 
-Aplica los patrones de `specs/templates/<technology>/code_patterns.md` y `specs/architecture/patterns.md`.
+Aplica los patrones de `docs/templates/<technology>/code_patterns.md` y `docs/architecture/patterns.md`.
 
 Nota: El workflow completo de implementación está definido en .github/copilot_instructions.md y se auto-ejecuta con este prompt.
 ```
@@ -471,7 +471,7 @@ Este prompt debe funcionar para cualquier proyecto tecnológico, independienteme
 
 ```text
 /speckit.clarify
-Analiza la especificación actual de specs/features/v1/ y identifica áreas que requieren mayor claridad o detalle.
+Analiza la especificación actual de docs/features/v1/ y identifica áreas que requieren mayor claridad o detalle.
 Sugiere preguntas específicas para resolver ambigüedades en historias de usuario, criterios de aceptación o requisitos técnicos.
 Valida que las reglas de negocio estén bien definidas y sean consistentes.
 ```
@@ -503,21 +503,21 @@ Genera un reporte con recomendaciones de mejora.
 
 ```text
 /speckit.specify
-Actualiza la especificación consolidando los archivos de specs/core/, specs/features/v1/ y specs/features/v2/.
-Incorpora los patrones de specs/architecture/patterns.md. Si se requieren convenciones, usa el archivo en specs/architecture/applications/<app>/conventions.md para cada aplicación relevante.
+Actualiza la especificación consolidando los archivos de docs/core/, docs/features/v1/ y docs/features/v2/.
+Incorpora los patrones de docs/architecture/patterns.md. Si se requieren convenciones, usa el archivo en docs/architecture/applications/<app>/conventions.md para cada aplicación relevante.
 ```
 
 ```text
 /speckit.plan
-Actualiza el plan usando la especificación actualizada y los archivos de arquitectura (specs/architecture/patterns.md, tech_stack.md y, si aplica, specs/architecture/applications/<app>/conventions.md para cada app).
+Actualiza el plan usando la especificación actualizada y los archivos de arquitectura (docs/architecture/patterns.md, tech_stack.md y, si aplica, docs/architecture/applications/<app>/conventions.md para cada app).
 ```
 
 ```text
 /speckit.tasks
-Genera tareas solo para las nuevas HU de v2. Usa las plantillas de código de specs/templates/<technology>/code_patterns.md como referencia (elige la carpeta que coincida con la tecnología del proyecto; solo una tecnología por archivo).
+Genera tareas solo para las nuevas HU de v2. Usa las plantillas de código de docs/templates/<technology>/code_patterns.md como referencia (elige la carpeta que coincida con la tecnología del proyecto; solo una tecnología por archivo).
 ```
 
 ```text
 /speckit.implement
-Implementa solo las tareas nuevas de v2, siguiendo la especificación actualizada y usando los patrones de specs/templates/<technology>/code_patterns.md y specs/architecture/patterns.md. Para cada app, aplica las convenciones de specs/architecture/applications/<app>/conventions.md si existen.
+Implementa solo las tareas nuevas de v2, siguiendo la especificación actualizada y usando los patrones de docs/templates/<technology>/code_patterns.md y docs/architecture/patterns.md. Para cada app, aplica las convenciones de docs/architecture/applications/<app>/conventions.md si existen.
 ```

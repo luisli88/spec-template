@@ -70,5 +70,5 @@ export class UserController {
 ## Observaciones
 
 - Adapta estos patrones a la tecnología específica (framework, lenguaje).
-- Sigue las convenciones definidas en `specs/architecture/conventions.md`.
+- Sigue las convenciones definidas en `docs/architecture/conventions.md`.
 - Incluye 3–5 patrones por tecnología que representen los casos más comunes del proyecto.

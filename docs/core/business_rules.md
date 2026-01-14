@@ -32,14 +32,14 @@ Estas reglas aplican a **todas las versiones** del proyecto.
 - `Reglas de usuario` (p. ej. RN-001): Definir al inicio del proyecto cuando se conocen comportamientos y permisos centrales. Actualizar solo si cambia la política del negocio. NO incluir comportamientos específicos de UI aquí.
 - `Reglas de datos` (p. ej. RN-010): Definir antes de la implementación (requisitos y restricciones de datos). Las decisiones de esquema pueden refinarse después, pero las reglas de alto nivel son necesarias desde el principio.
 - `Reglas de seguridad` (p. ej. RN-020): Especificar antes de cualquier implementación que maneje autenticación/autorización. Mejoras menores pueden realizarse en parches o versiones posteriores.
-- `Reglas de integración` (p. ej. RN-030): Definir antes de construir integraciones externas. Si se añade una integración más tarde, añádela como regla específica de versión en `specs/features/vX/functional.md`.
+- `Reglas de integración` (p. ej. RN-030): Definir antes de construir integraciones externas. Si se añade una integración más tarde, añádela como regla específica de versión en `docs/features/vX/functional.md`.
 
-**Límite:** Las reglas de negocio globales no deben incluir comportamientos específicos de una versión. Si una regla aplica solo a v2, inclúyela en `specs/features/v2/functional.md`. Usa reglas globales para invariantes que se mantienen en todas las versiones.
+**Límite:** Las reglas de negocio globales no deben incluir comportamientos específicos de una versión. Si una regla aplica solo a v2, inclúyela en `docs/features/v2/functional.md`. Usa reglas globales para invariantes que se mantienen en todas las versiones.
 
 **Recomendaciones:**
 - Define reglas claras y concisas.
 - Actualiza solo si cambian las reglas fundamentales del negocio.
-- Para reglas que afectan implementaciones técnicas (p. ej. retención de datos), coordinar con `specs/features/v1/technical.md`.
+- Para reglas que afectan implementaciones técnicas (p. ej. retención de datos), coordinar con `docs/features/v1/technical.md`.
 
 ## Ejemplo
 
